@@ -8,6 +8,13 @@ Reads one snapshot (JSON: {"snapshot_date": ..., "games": [...]}) from
 Method (fitted offline on the kit's 12 public practice snapshots):
 a gradient-boosted regression (300 depth-3 trees, in model.json) predicts
 each eligible game's log1p(total visits 30 days later) from its 14-day
+
+Refit 2026-12-04 in a recorded build session (recording
+01a2410b-fdbc-7477-b283-92ca3694ad2b): histogram gradient boosting
+(fit.py, kept outside this repo), lr 0.05, 32 quantile bins,
+min_samples_leaf 20, eligible games only, train RMSE 0.3467.
+Dev grade after this refit: 100/100; leave-one-out CV 88/96.
+Ranking logic, threshold and MAX_PICKS are unchanged by the refit.
 daily-visits trajectory (smoothed log-slope, spike detection, level),
 its favorites share and session length, its age, and snapshot-level
 platform drift. Games whose predicted final total is at least 90,000
